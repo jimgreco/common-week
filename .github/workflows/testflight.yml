@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     name: iOS
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     permissions:
       contents: read
@@ -27,6 +27,7 @@ jobs:
       - uses: jimgreco/release-tools/ios/prepare@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
         with:
           policy: .github/release/release-policy.json
+          xcode-candidates: /Applications/Xcode.app
           app-store-connect-key-id: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           app-store-connect-issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           app-store-connect-private-key: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
@@ -49,7 +50,7 @@ jobs:
     # Same app record, certificate, audience and Git-count build as iOS, on the
     # MAC_OS train. The widgets extension is iOS-only, so the package has no appex.
     name: Mac Catalyst
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     permissions:
       contents: read
@@ -63,6 +64,7 @@ jobs:
       - uses: jimgreco/release-tools/ios/prepare@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
         with:
           policy: .github/release/release-policy.json
+          xcode-candidates: /Applications/Xcode.app
           platform: mac
           app-store-connect-key-id: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           app-store-connect-issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}

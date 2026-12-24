@@ -82,7 +82,7 @@ jobs:
     needs: changes
     # Runs unless detection said it is safe to skip, so a failed detection never skips.
     if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -92,18 +92,9 @@ jobs:
           set -euo pipefail
           echo "=== Setting up iOS test environment ==="
           
-          # Ensure xcode-select points to a valid location
-          if [ -d "/Applications/Xcode.app/Contents/Developer" ]; then
-            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-            echo "Using Xcode in standard location"
-          elif [ -d "/Applications/Xcode_26.app/Contents/Developer" ]; then
-            sudo xcode-select -s /Applications/Xcode_26.app/Contents/Developer
-            echo "Using Xcode 26"
-          else
-            echo "No Xcode found in standard locations. This might be a CI environment with no preinstalled Xcode."
-            # Try to get current developer tools version for debugging
-            xcode-select --print-path || echo "xcode-select not working properly"
-          fi
+          # The image's default is its newest released Xcode, never a beta.
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version | grep '^Xcode 27'
           
           # Check if we have proper simulator setup
           echo "Checking for simulator availability..."
@@ -232,22 +223,17 @@ jobs:
     needs: changes
     # Runs unless detection said it is safe to skip, so a failed detection never skips.
     if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
-      - name: Select Xcode 26
+      - name: Select Xcode 27
         run: |
           set -euo pipefail
-          for path in /Applications/Xcode_26.4.app /Applications/Xcode_26.3.app /Applications/Xcode_26.2.app /Applications/Xcode_26.1.app /Applications/Xcode_26.0.app /Applications/Xcode_26.app /Applications/Xcode-26.app /Applications/Xcode.app; do
-            if [ -d "$path" ]; then
-              sudo xcode-select -s "$path/Contents/Developer"
-              echo "Selected: $path"
-              break
-            fi
-          done
-          xcodebuild -version
+          # The image's default is its newest released Xcode, never a beta.
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version | grep '^Xcode 27'
 
       - name: Run Mac Catalyst tests
         run: |
