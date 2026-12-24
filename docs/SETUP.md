@@ -139,7 +139,7 @@ The iOS app embeds `com.jimgreco.commonweek.widgets`. The App Group
 `group.com.jimgreco.commonweek` was registered and assigned to both the app and
 widget identifiers in Apple Developer on 2026-09-08. For a new developer team,
 repeat that registration and association before releasing. Regenerate the two iOS App Store profiles
-named in `.github/workflows/testflight.yml` after associating the group. The
+named in `.github/release/release-policy.json` after associating the group. The
 workflow checks both profiles for the group before archiving. The Mac Catalyst
 build does not embed the iPhone widget extension or use this entitlement.
 
