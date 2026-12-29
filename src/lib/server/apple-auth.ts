@@ -28,12 +28,6 @@ export function appleWebClientId() { return required("APPLE_SERVICE_ID"); }
 export function appleNativeClientId() { return process.env.APPLE_BUNDLE_ID?.trim() || "com.jimgreco.commonweek"; }
 export function appleRedirectUri() { return new URL("/auth/apple/callback", applicationOrigin()).toString(); }
 
-export function isAppleAuthConfigured(): boolean {
-  return Boolean(process.env.APPLE_TEAM_ID && process.env.APPLE_KEY_ID
-    && (process.env.APPLE_PRIVATE_KEY || process.env.APPLE_PRIVATE_KEY_BASE64)
-    && process.env.APPLE_SERVICE_ID);
-}
-
 async function clientSecret(clientId: string): Promise<string> {
   const key = await importPKCS8(applePrivateKey(), "ES256");
   const now = Math.floor(Date.now() / 1000);

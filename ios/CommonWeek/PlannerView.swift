@@ -765,38 +765,6 @@ private struct PlannerGlassTabBar: View {
     }
 }
 
-private struct ProfileAvatar: View {
-    let user: SessionIdentity
-
-    var body: some View {
-        ZStack {
-            Circle().fill(CWTheme.mint)
-            if let url = user.avatarUrl {
-                AsyncImage(url: url) { phase in
-                    if case .success(let image) = phase {
-                        image.resizable().scaledToFill()
-                    } else if case .empty = phase {
-                        ProgressView().controlSize(.mini)
-                    } else {
-                        fallback
-                    }
-                }
-            } else {
-                fallback
-            }
-        }
-        .frame(width: 30, height: 30)
-        .clipShape(Circle())
-        .overlay(Circle().stroke(CWTheme.accent.opacity(0.18), lineWidth: 1))
-    }
-
-    private var fallback: some View {
-        Text(user.displayName.prefix(1))
-            .font(.caption.bold())
-            .foregroundStyle(CWTheme.accentStrong)
-    }
-}
-
 private struct LoadingWeekView: View {
     var body: some View {
         ScrollView {

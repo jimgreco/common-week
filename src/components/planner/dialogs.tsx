@@ -795,5 +795,3 @@ export function SearchDialog({
     </Modal>
   );
 }
-
-export type LocationSearchResult = GeocodingResult;

@@ -9,7 +9,6 @@ import type { AdultCalendarAssignment, ChildProfile, FamilyPlanningData, FamilyP
 
 import { childColors, weekdays, ChildBadge, RoutineFields, routineDescription, type FamilyMutationHandler } from "@/components/planner/family-planning-fields";
 export { RoutineFields } from "@/components/planner/family-planning-fields";
-export type { RoutineDraft } from "@/components/planner/family-planning-fields";
 
 function ChildEditor({ child, calendars, onSave, onCancel }: { child?: ChildProfile; calendars: WeeklyPlannerData["visibleCalendars"]; onSave: (child: ChildProfile) => Promise<string | null>; onCancel: () => void }) {
   const [draft, setDraft] = useState<ChildProfile>(() => child ?? { id: crypto.randomUUID(), name: "", color: childColors[0], calendarPreferenceIds: [] });
