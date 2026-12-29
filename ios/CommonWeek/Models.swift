@@ -70,7 +70,6 @@ enum TemperatureUnit: String, Codable, CaseIterable, Identifiable {
     case fahrenheit
     case celsius
     var id: String { rawValue }
-    var symbol: String { self == .fahrenheit ? "°F" : "°C" }
 }
 
 struct HouseholdMember: Codable, Identifiable, Hashable {

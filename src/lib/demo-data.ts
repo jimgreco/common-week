@@ -1,5 +1,5 @@
 import { fromZonedTime } from "date-fns-tz";
-import { addDateDays, currentWeekStart, weekDates } from "@/lib/date";
+import { currentWeekStart, weekDates } from "@/lib/date";
 import { calendarAbbreviation } from "@/lib/calendar-utils";
 import type {
   CalendarEvent,
@@ -225,8 +225,4 @@ export function getDemoPlannerData(requestedWeek?: string): WeeklyPlannerData {
     ],
     isDemo: true,
   };
-}
-
-export function getNextDemoWeek(): string {
-  return addDateDays(currentWeekStart(), 7);
 }

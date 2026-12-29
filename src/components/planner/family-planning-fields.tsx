@@ -7,11 +7,6 @@ export const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export type RoutineDraft = Omit<TaskRoutine, "id"> & { id?: string };
 export type FamilyMutationHandler = (mutation: FamilyPlanningMutation) => Promise<string | null>;
 
-export function ChildSelector({ childProfiles, value, onChange, label = "For" }: { childProfiles: ChildProfile[]; value: string | null; onChange: (id: string | null) => void; label?: string }) {
-  if (!childProfiles.length) return null;
-  return <label>{label}<select value={value ?? ""} onChange={(event) => onChange(event.target.value || null)}><option value="">Whole household</option>{childProfiles.map((child) => <option value={child.id} key={child.id}>{child.name}</option>)}</select></label>;
-}
-
 export function ChildBadge({ child }: { child?: ChildProfile }) {
   return child ? <span className="child-badge"><i style={{ backgroundColor: child.color }} />{child.name}</span> : null;
 }

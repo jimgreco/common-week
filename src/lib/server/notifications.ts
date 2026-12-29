@@ -3,7 +3,7 @@ import "server-only";
 import { connect } from "node:http2";
 import { randomUUID } from "node:crypto";
 import { importPKCS8, SignJWT } from "jose";
-import { addDateDays, currentWeekStart, isDateOnly, todayInTimeZone, weekStartForDate } from "@/lib/date";
+import { addDateDays, isDateOnly, weekStartForDate } from "@/lib/date";
 import { applicationOrigin } from "@/lib/env";
 import { scheduledNotificationOccurrences } from "@/lib/notification-schedule";
 import {
@@ -295,17 +295,6 @@ export async function resolvePlannerNotificationTarget(
     providerEventId: row.provider_event_id,
     weekStart: row.week_start,
   } : null;
-}
-
-export async function reminderForPlanningItem(userId: string, itemId: string): Promise<NotificationReminder | null> {
-  const result = await query<{ id: string; remind_at: Date }>(
-    `select nr.id, nr.remind_at from notification_reminders nr
-      where nr.user_id = $1 and nr.planning_item_id = $2 and nr.delivered_at is null
-        and ${reminderAccessSql}`,
-    [userId, itemId],
-  );
-  const row = result.rows[0];
-  return row ? { id: row.id, resourceKind: "planning_item", remindAt: row.remind_at.toISOString() } : null;
 }
 
 export async function reminderForCalendarEvent(
@@ -827,8 +816,4 @@ export function startNotificationScheduler() {
   });
   setTimeout(run, 5_000);
   globalThis.commonWeekNotificationTimer = setInterval(run, 60_000);
-}
-
-export function schedulerDateForHousehold(timeZone: string) {
-  return { today: todayInTimeZone(timeZone), weekStart: currentWeekStart(timeZone) };
 }

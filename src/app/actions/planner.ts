@@ -558,32 +558,6 @@ export async function searchLocationsAction(search: string): Promise<ActionResul
   }
 }
 
-export async function searchPlanningItemsAction(search: string): Promise<ActionResult<PlanningItem[]>> {
-  try {
-    const parsed = z.string().trim().min(2).max(100).parse(search);
-    const context = await requireHouseholdContext();
-    const escaped = parsed.replace(/[\\%_]/g, "\\$&");
-    const result = await query<PlanningRow>(
-      `select pi.id, pi.responsible_member_id, pi.deadline::text, pi.is_backlog, pi.assigned_member_ids, pi.child_id, pi.routine_id, pi.routine_occurrence_date::text, pi.planning_date::text, pi.week_start_date::text, pi.type,
-              text, is_completed, sort_order, created_by,
-              u.display_name as created_by_name, updated_at,
-              pi.original_planning_date::text, pi.original_week_start_date::text,
-              pi.carryover_count, pi.last_carried_at,
-              nr.id as reminder_id, nr.remind_at
-         from planning_items pi
-         join users u on u.id = pi.created_by
-         left join notification_reminders nr
-           on nr.planning_item_id = pi.id and nr.user_id = $3 and nr.delivered_at is null
-        where pi.household_id = $1 and pi.text ilike $2 escape '\\'
-        order by pi.updated_at desc limit 30`,
-      [context.householdId, `%${escaped}%`, context.userId],
-    );
-    return { ok: true, data: result.rows.map(mappedItem) };
-  } catch (error) {
-    return actionError<PlanningItem[]>(error, "Search is temporarily unavailable.");
-  }
-}
-
 export async function searchPlannerAction(search: string): Promise<ActionResult<PlannerSearchResult[]>> {
   try {
     const parsed = z.string().trim().min(2).max(100).parse(search);
