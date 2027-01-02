@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: jimgreco/release-tools/ios/prepare@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/prepare@17c094978c588c82c4cf2340d6e5477ea000ee7b
         with:
           policy: .github/release/release-policy.json
           xcode-candidates: /Applications/Xcode.app
@@ -36,14 +36,14 @@ jobs:
           keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
       - name: Configure production iOS origin
         run: /usr/libexec/PlistBuddy -c 'Set :API_BASE_URL https://weekofus.com' ios/CommonWeek/Info.plist
-      - uses: jimgreco/release-tools/ios/upload@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/upload@17c094978c588c82c4cf2340d6e5477ea000ee7b
         with:
           project: ios/CommonWeek.xcodeproj
           scheme: CommonWeek
           extra-build-settings: |
             APP_PROFILE_NAME=@PROFILE_UUID:app@
             WIDGET_PROFILE_NAME=@PROFILE_UUID:extension@
-      - uses: jimgreco/release-tools/ios/cleanup@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/cleanup@17c094978c588c82c4cf2340d6e5477ea000ee7b
         if: always()
 
   mac:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: jimgreco/release-tools/ios/prepare@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/prepare@17c094978c588c82c4cf2340d6e5477ea000ee7b
         with:
           policy: .github/release/release-policy.json
           xcode-candidates: /Applications/Xcode.app
@@ -76,11 +76,11 @@ jobs:
           installer-cert-password: ${{ secrets.MAC_INSTALLER_CERT_PASSWORD }}
       - name: Configure production origin
         run: /usr/libexec/PlistBuddy -c 'Set :API_BASE_URL https://weekofus.com' ios/CommonWeek/Info.plist
-      - uses: jimgreco/release-tools/ios/upload@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/upload@17c094978c588c82c4cf2340d6e5477ea000ee7b
         with:
           project: ios/CommonWeek.xcodeproj
           scheme: CommonWeek
           extra-build-settings: |
             PROVISIONING_PROFILE_SPECIFIER=@MAC_PROFILE_UUID:app@
-      - uses: jimgreco/release-tools/ios/cleanup@bfd9d14bb12907b74bceaa28b7c0382fb3549ea6
+      - uses: jimgreco/release-tools/ios/cleanup@17c094978c588c82c4cf2340d6e5477ea000ee7b
         if: always()
